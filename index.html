@@ -1,214 +1,505 @@
 <!DOCTYPE html>
-<!-- HTML5 标准文档声明，确保浏览器正确解析 -->
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <!-- 响应式布局关键：适配手机/平板等设备 -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 页面标题（浏览器标签显示） -->
-    <title>我的 GitHub Pages 站点</title>
-    <!-- 内联 CSS 样式，无需额外 CSS 文件 -->
+    <meta name="description" content="Haaajime - Homepage">
+    <title>Haaajime - Homepage</title>
     <style>
-        /* 全局样式重置，消除不同浏览器的默认样式差异 */
+        :root {
+            --blue: #1e63c5;
+            --blue-dark: #154a94;
+            --text: #1d2433;
+            --muted: #5b6578;
+            --line: #dce3ee;
+            --soft: #f7f9fc;
+            --card: #ffffff;
+            --shadow: 0 8px 24px rgba(18, 38, 63, 0.08);
+            --max: 1120px;
+        }
+
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft YaHei", Arial, sans-serif;
         }
 
-        /* 页面主体样式 */
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            background-color: #f5f5f5;
-            color: #333;
-            line-height: 1.6;
+            font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+            color: var(--text);
+            background: #fff;
+            line-height: 1.7;
         }
 
-        /* 导航栏样式 */
-        header {
-            background-color: #2c3e50;
-            color: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-        }
-
-        nav a {
-            color: white;
+        a {
+            color: var(--blue);
             text-decoration: none;
-            margin-left: 1.5rem;
-            transition: color 0.3s;
         }
 
-        nav a:hover {
-            color: #3498db;
-        }
-
-        /* 主内容区样式 */
-        main {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 2rem;
-        }
-
-        .hero-section {
-            text-align: center;
-            padding: 3rem 0;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            margin-bottom: 2rem;
-        }
-
-        .hero-section h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: #2c3e50;
-        }
-
-        .hero-section p {
-            font-size: 1.2rem;
-            color: #666;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        /* 卡片布局样式 */
-        .card-container {
-            display: grid;
-            /* 响应式：大屏3列，中屏2列，小屏1列 */
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .card {
-            background-color: white;
-            border-radius: 8px;
-            padding: 1.5rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card h2 {
-            color: #2c3e50;
-            margin-bottom: 1rem;
-            font-size: 1.4rem;
-        }
-
-        .card p {
-            color: #666;
-            margin-bottom: 1rem;
-        }
-
-        .card a {
-            color: #3498db;
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        .card a:hover {
+        a:hover {
             text-decoration: underline;
         }
 
-        /* 页脚样式 */
-        footer {
-            background-color: #2c3e50;
-            color: white;
-            text-align: center;
-            padding: 1.5rem;
-            margin-top: 3rem;
+        .sticky {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: var(--blue);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
         }
 
-        /* 适配手机等小屏幕 */
-        @media (max-width: 768px) {
-            .hero-section h1 {
-                font-size: 2rem;
+        .sticky ul {
+            width: min(var(--max), calc(100% - 32px));
+            margin: 0 auto;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 12px 0;
+            overflow-x: auto;
+        }
+
+        .sticky a {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 14px;
+            border-radius: 999px;
+            color: #f7f9fc;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .sticky a:hover {
+            background: rgba(255, 255, 255, 0.14);
+            transform: translateY(-1px);
+            text-decoration: none;
+        }
+
+        .wrapper {
+            width: min(var(--max), calc(100% - 32px));
+            margin: 24px auto 40px;
+            display: grid;
+            grid-template-columns: 290px minmax(0, 1fr);
+            gap: 30px;
+        }
+
+        header {
+            position: sticky;
+            top: 68px;
+            align-self: start;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            padding: 24px 22px 22px;
+        }
+
+        .image.avatar {
+            display: grid;
+            place-items: center;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            border: 4px solid #eef4fb;
+            background: linear-gradient(135deg, #d8e8ff, #f7fbff);
+            color: var(--blue-dark);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+
+        h1 {
+            font-size: 2rem;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.98rem;
+            margin-bottom: 12px;
+        }
+
+        .org {
+            text-align: center;
+            color: var(--text);
+            font-size: 0.98rem;
+        }
+
+        .org small {
+            display: block;
+            color: var(--muted);
+            margin-top: 4px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+
+        .social-icons a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f5fb;
+            color: var(--blue);
+            border: 1px solid #d8e3f1;
+            font-size: 1.02rem;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .social-icons a:hover {
+            transform: translateY(-2px);
+            background: #e8f1ff;
+            text-decoration: none;
+        }
+
+        section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+            padding: 24px 26px;
+            margin-bottom: 22px;
+        }
+
+        h2 {
+            font-size: 1.45rem;
+            line-height: 1.2;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e9eef6;
+        }
+
+        h3 {
+            font-size: 1.08rem;
+            margin: 0 0 8px;
+        }
+
+        p {
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .highlighted-text {
+            background: #f2f7ff;
+            border-left: 4px solid var(--blue);
+            padding: 14px 16px;
+            margin-top: 14px;
+            color: #24324a;
+        }
+
+        .news-box {
+            max-height: 320px;
+            overflow: auto;
+            border: 1px solid #e2e9f3;
+            background: #fbfdff;
+            padding: 12px 16px;
+        }
+
+        .news-box li {
+            margin-left: 18px;
+            margin-bottom: 8px;
+            color: #2d3748;
+        }
+
+        .publications {
+            display: grid;
+            gap: 16px;
+        }
+
+        .pub-row {
+            display: grid;
+            grid-template-columns: 160px minmax(0, 1fr);
+            gap: 18px;
+            padding: 16px;
+            border: 1px solid #e1e8f2;
+            background: #fff;
+        }
+
+        .abbr {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+        }
+
+        .teaser {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            display: grid;
+            place-items: center;
+            border: 1px solid #d9e2ef;
+            background:
+                linear-gradient(135deg, rgba(30, 99, 197, 0.12), rgba(30, 99, 197, 0.03)),
+                #f6f9fd;
+            color: var(--blue-dark);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 0.04em;
+            user-select: none;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+
+        .title {
+            font-weight: 700;
+            font-size: 1.02rem;
+            margin-bottom: 6px;
+        }
+
+        .author,
+        .periodical {
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .links {
+            color: var(--blue-dark);
+            font-weight: 600;
+        }
+
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .card {
+            border: 1px solid #e1e8f2;
+            background: #fff;
+            padding: 16px;
+        }
+
+        .list {
+            list-style: disc;
+            padding-left: 20px;
+            color: var(--text);
+        }
+
+        .list li + li {
+            margin-top: 8px;
+        }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid #d8e3f1;
+            background: #f8fbff;
+            color: #234;
+            font-size: 0.93rem;
+        }
+
+        footer {
+            width: min(var(--max), calc(100% - 32px));
+            margin: 0 auto 34px;
+            color: var(--muted);
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 960px) {
+            .wrapper {
+                grid-template-columns: 1fr;
             }
 
-            .nav-container {
-                flex-direction: column;
-                gap: 1rem;
+            header {
+                position: static;
             }
 
-            nav a {
-                margin-left: 0.8rem;
+            .split,
+            .pub-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .wrapper {
+                width: min(var(--max), calc(100% - 22px));
+                margin-top: 16px;
+            }
+
+            section {
+                padding: 18px 16px;
+            }
+
+            .sticky ul {
+                width: min(var(--max), calc(100% - 22px));
+                gap: 4px;
+                padding: 10px 0;
+            }
+
+            .sticky a {
+                padding: 7px 11px;
+                font-size: 0.92rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- 导航栏 -->
-    <header>
-        <div class="nav-container">
-            <div class="logo">我的站点</div>
-            <nav>
-                <a href="#home">首页</a>
-                <a href="#about">关于</a>
-                <a href="#projects">项目</a>
-                <a href="#contact">联系</a>
-            </nav>
-        </div>
-    </header>
+    <nav class="sticky">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#news">News</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-    <!-- 主内容区 -->
-    <main>
-        <!-- 首屏横幅 -->
-        <section class="hero-section" id="home">
-            <h1>欢迎来到我的 GitHub Pages 站点！</h1>
-            <p>这是一个基于纯 HTML/CSS 构建的静态页面，可直接部署到 GitHub Pages，支持响应式布局（手机/电脑都能正常显示）。</p>
-        </section>
+    <div class="wrapper" id="home">
+        <header>
+            <a class="image avatar" href="#home" aria-label="Haaajime homepage">
+                Haaajime
+            </a>
 
-        <!-- 卡片内容区 -->
-        <section class="card-container" id="projects">
-            <div class="card">
-                <h2>GitHub Pages 介绍</h2>
-                <p>GitHub Pages 是 GitHub 提供的免费静态网站托管服务，仅支持静态文件（HTML/CSS/JS），无需后端服务器。</p>
-                <a href="https://docs.github.com/zh/pages" target="_blank">查看官方文档</a>
+            <h1>Haaajime</h1>
+            <div class="subtitle">Homepage</div>
+
+            <div class="org">
+                <strong>Independent Builder</strong>
+                <small>Focus on clean pages, practical tools, and long-term iteration.</small>
             </div>
-            <div class="card">
-                <h2>使用说明</h2>
-                <p>将此文件上传到你的 GitHub Pages 仓库，启用 Pages 服务后，即可通过你的域名访问这个页面。</p>
-                <a href="#about">了解更多</a>
-            </div>
-            <div class="card">
-                <h2>自定义修改</h2>
-                <p>你可以修改 HTML 中的文字、图片、链接，或调整 CSS 样式（颜色、布局等），打造专属你的站点。</p>
-                <a href="https://www.w3school.com.cn/html/" target="_blank">学习 HTML/CSS</a>
-            </div>
-        </section>
 
-        <!-- 关于区域 -->
-        <section id="about" style="margin-top: 3rem; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.05);">
-            <h2 style="color: #2c3e50; margin-bottom: 1rem;">关于这个页面</h2>
-            <p>这个页面是为 GitHub Pages 量身定制的静态首页，包含以下特性：</p>
-            <ul style="margin-left: 2rem; color: #666; line-height: 1.8;">
-                <li>纯 HTML5 + CSS3 编写，无外部依赖</li>
-                <li>响应式布局，适配手机、平板、电脑等设备</li>
-                <li>美观的卡片式设计和 hover 交互效果</li>
-                <li>清晰的页面结构（导航、主内容、页脚）</li>
-            </ul>
-        </section>
-    </main>
+            <div class="social-icons" aria-label="social links">
+                <a href="https://github.com/Haaajime" target="_blank" rel="noreferrer" aria-label="GitHub">GH</a>
+                <a href="mailto:your-email@example.com" aria-label="Email">@</a>
+                <a href="#projects" aria-label="Projects">P</a>
+            </div>
+        </header>
 
-    <!-- 页脚 -->
-    <footer id="contact">
-        <p>© 2026 我的 GitHub Pages 站点 | 部署于 GitHub Pages</p>
+        <main>
+            <section id="about">
+                <h2>Short Bio</h2>
+                <p>
+                    我是 Haaajime，专注于把想法快速做成清晰、稳定、可持续维护的网页和小项目。
+                    这个主页用更偏学术主页的方式来展示我的简介、动态和作品。
+                </p>
+                <p>
+                    如果你想把这里做得更像研究者主页，也可以继续补上研究方向、教育经历、论文、项目链接和外部主页。
+                </p>
+                <div class="highlighted-text">
+                    我目前希望把这个首页打造成一个干净、克制、偏学术风的入口页，方便别人快速了解我在做什么。
+                </div>
+            </section>
+
+            <section id="news">
+                <h2>News</h2>
+                <div class="news-box">
+                    <ul>
+                        <li>[2026-06] 将主页重构为白底学术风布局。</li>
+                        <li>[2026-06] 顶栏改为蓝色固定导航，更接近参考主页风格。</li>
+                        <li>[2026-06] 后续可继续补充真实项目、链接和个人信息。</li>
+                        <li>[2026-05] 完成个人主页的视觉与结构升级。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Selected Projects</h2>
+                <div class="publications">
+                    <article class="pub-row">
+                        <div class="abbr">
+                            <div class="teaser" aria-hidden="true">Project 1</div>
+                            <span class="badge">Homepage</span>
+                        </div>
+                        <div>
+                            <div class="title">Academic-style Personal Homepage</div>
+                            <div class="author">A clean homepage template with a blue sticky nav, a left profile column, and a white content area.</div>
+                            <div class="periodical">Built for GitHub Pages and optimized for desktop and mobile.</div>
+                            <div class="links">
+                                [<a href="#home">Home</a>] [<a href="#contact">Contact</a>]
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="pub-row">
+                        <div class="abbr">
+                            <div class="teaser" aria-hidden="true">Project 2</div>
+                            <span class="badge">Template</span>
+                        </div>
+                        <div>
+                            <div class="title">Project Showcase Page</div>
+                            <div class="author">A simple area for portfolio items, notes, and future links.</div>
+                            <div class="periodical">Replace with real repositories, screenshots, and paper-style entries.</div>
+                            <div class="links">
+                                [<a href="#news">Updates</a>] [<a href="#about">Bio</a>]
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section>
+                <h2>More</h2>
+                <div class="split">
+                    <div class="card">
+                        <h3>Focus</h3>
+                        <ul class="list">
+                            <li>White background with restrained blue accents.</li>
+                            <li>Academic-homepage layout inspired by the reference page.</li>
+                            <li>Simple sections that are easy to expand later.</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Next Steps</h3>
+                        <ul class="list">
+                            <li>Replace placeholder avatar and links.</li>
+                            <li>Add real project cards or publication entries.</li>
+                            <li>Fine-tune the text to your actual background.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contact">
+                <h2>Contact</h2>
+                <p>如果你愿意，我可以继续帮你把这页改得更像“研究者主页”，或者直接把内容替换成你的真实简介和项目。</p>
+                <div class="contact-row">
+                    <span class="chip">Email: your-email@example.com</span>
+                    <span class="chip">GitHub: github.com/your-name</span>
+                    <span class="chip">Location: Your City</span>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 Haaajime · GitHub Pages</p>
     </footer>
 </body>
 </html>
